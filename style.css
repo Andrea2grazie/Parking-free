@@ -1,0 +1,138 @@
+:root {
+  --bg: #111827;
+  --card: rgba(255,255,255,0.94);
+  --text: #111827;
+  --muted: #6b7280;
+  --primary: #16a34a;
+  --primary-dark: #15803d;
+  --danger: #ef4444;
+  --border: rgba(17,24,39,0.12);
+  --shadow: 0 18px 45px rgba(0,0,0,0.18);
+}
+
+* { box-sizing: border-box; }
+html, body, #app { height: 100%; margin: 0; }
+body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--text); background: var(--bg); }
+
+#app { position: relative; overflow: hidden; }
+#map { position: absolute; inset: 0; z-index: 1; }
+
+.topbar {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  left: 12px;
+  right: 12px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+}
+
+.topbar h1 { font-size: 18px; margin: 0; line-height: 1.1; }
+.topbar p { font-size: 13px; color: var(--muted); margin: 4px 0 0; }
+
+.iconBtn {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 15px;
+  background: #111827;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.panel {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  z-index: 5;
+  padding: 10px 14px 14px;
+  border-radius: 24px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+}
+
+.drag { width: 42px; height: 4px; border-radius: 20px; background: #d1d5db; margin: 0 auto 12px; }
+.actions { display: flex; gap: 10px; }
+button { font: inherit; }
+.primary, .secondary, .danger {
+  border: 0;
+  min-height: 48px;
+  border-radius: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  padding: 0 14px;
+}
+.primary { flex: 1; color: white; background: var(--primary); }
+.primary:active { background: var(--primary-dark); }
+.secondary { color: var(--text); background: #f3f4f6; }
+.danger { color: white; background: var(--danger); width: 100%; margin-top: 10px; }
+.hidden { display: none !important; }
+
+.hint { color: var(--muted); font-size: 13px; margin: 10px 0 0; line-height: 1.35; }
+.legend { display: flex; gap: 13px; flex-wrap: wrap; margin-top: 10px; font-size: 12px; color: var(--muted); }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 999px; margin-right: 5px; }
+.green { background: #16a34a; }
+.amber { background: #f59e0b; }
+.gray { background: #6b7280; }
+
+.toast {
+  position: absolute;
+  left: 50%;
+  bottom: 150px;
+  transform: translateX(-50%);
+  z-index: 10;
+  max-width: min(340px, calc(100vw - 32px));
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: rgba(17,24,39,0.94);
+  color: white;
+  font-weight: 700;
+  font-size: 14px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.leaflet-popup-content { margin: 12px 14px; min-width: 210px; }
+.popupTitle { font-weight: 900; font-size: 16px; margin: 0 0 4px; }
+.popupMeta { margin: 0; color: #6b7280; font-size: 13px; }
+.popupNote { width: 100%; min-height: 42px; margin-top: 8px; border: 1px solid #d1d5db; border-radius: 12px; padding: 8px; font: inherit; resize: vertical; }
+.popupBtn { margin-top: 8px; width: 100%; border: 0; border-radius: 12px; padding: 11px; font-weight: 900; cursor: pointer; }
+.popupBtn.green { background: #16a34a; color: white; }
+.popupBtn.red { background: #ef4444; color: white; }
+.popupBtn.gray { background: #e5e7eb; color: #374151; }
+
+.markerPin {
+  width: 24px;
+  height: 24px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  border: 3px solid white;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.28);
+}
+.markerPin::after {
+  content: "";
+  display: block;
+  width: 8px;
+  height: 8px;
+  margin: 5px;
+  border-radius: 50%;
+  background: white;
+}
+.markerFree { background: #16a34a; }
+.markerOld { background: #f59e0b; }
+.markerOccupied { background: #6b7280; }
+
+@media (min-width: 760px) {
+  .topbar { left: 24px; right: auto; width: 390px; }
+  .panel { left: 24px; right: auto; width: 390px; }
+}
